@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router"
 import { Mail, MapPin, Phone } from "lucide-react"
 
 import { Separator } from "@/components/ui/separator"
@@ -19,12 +19,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-2">
-              <span className="flex size-7 items-center justify-center rounded-md bg-brand font-display text-base font-bold text-brand-foreground">
-                R
-              </span>
-              <span className="font-display text-lg font-bold">restozi</span>
-            </div>
+            <img src="/logo.svg" alt="Restozi" className="h-8 w-auto self-start" />
             <p className="text-sm text-muted-foreground">
               Restoran, cafe ve zincir işletmeler için bulut tabanlı POS ve
               adisyon sistemi.

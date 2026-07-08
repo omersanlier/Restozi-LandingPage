@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   ArrowLeft,
@@ -8,7 +8,7 @@ import {
   PartyPopper,
 } from "lucide-react"
 import { useForm } from "react-hook-form"
-import { Link, useSearchParams } from "react-router-dom"
+import { Link, useSearchParams } from "react-router"
 import { toast } from "sonner"
 import { z } from "zod"
 
@@ -73,10 +73,6 @@ export function SignupPage() {
   const [result, setResult] = useState<SubscriptionResponse | null>(null)
   const signup = useSignup()
 
-  const initialPlan = plans.some((p) => p.id === searchParams.get("plan"))
-    ? searchParams.get("plan")!
-    : "standart"
-
   const form = useForm<SignupForm>({
     resolver: zodResolver(signupSchema),
     defaultValues: {
@@ -84,7 +80,7 @@ export function SignupPage() {
       businessType: "",
       branchCount: 1,
       city: "",
-      planId: initialPlan,
+      planId: "standart",
       billingPeriod: "monthly",
       fullName: "",
       email: "",
@@ -93,6 +89,16 @@ export function SignupPage() {
       termsAccepted: false as unknown as true,
     },
   })
+
+  // ?plan= parametresi hydration sonrası uygulanır; prerender edilen HTML
+  // ile ilk client render'ın aynı kalması için başlangıç değerine yazılmaz.
+  useEffect(() => {
+    const plan = searchParams.get("plan")
+    if (plan && plans.some((p) => p.id === plan)) {
+      form.setValue("planId", plan)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const values = form.watch()
   const selectedPlan = plans.find((p) => p.id === values.planId) ?? plans[1]

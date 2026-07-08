@@ -1,16 +1,9 @@
-import { useEffect } from "react"
-import { Outlet, useLocation } from "react-router-dom"
+import { Outlet } from "react-router"
 
 import { SiteFooter } from "@/components/layout/SiteFooter"
 import { SiteHeader } from "@/components/layout/SiteHeader"
 
-export function SiteLayout() {
-  const { pathname } = useLocation()
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
-
+export default function SiteLayout() {
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />

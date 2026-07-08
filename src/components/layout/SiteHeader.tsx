@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link, NavLink } from "react-router-dom"
+import { Link, NavLink } from "react-router"
 import { ChevronDown, Menu } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -23,13 +23,8 @@ import { cn } from "@/lib/utils"
 
 function BrandMark({ className }: { className?: string }) {
   return (
-    <Link to="/" className={cn("flex items-center gap-2", className)}>
-      <span className="flex size-8 items-center justify-center rounded-lg bg-brand font-display text-lg font-bold text-brand-foreground">
-        R
-      </span>
-      <span className="font-display text-xl font-bold tracking-tight">
-        restozi
-      </span>
+    <Link to="/" className={cn("flex items-center", className)}>
+      <img src="/logo.svg" alt="Restozi" className="h-9 w-auto" />
     </Link>
   )
 }

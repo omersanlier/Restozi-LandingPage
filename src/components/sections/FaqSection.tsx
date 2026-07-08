@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router"
 
 import { Section, SectionHeading } from "@/components/sections/Section"
 import {

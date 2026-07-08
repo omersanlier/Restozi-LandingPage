@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from "react-router-dom"
+import { Link, Navigate, useParams } from "react-router"
 import { ArrowRight, Check } from "lucide-react"
 
 import { CtaSection } from "@/components/sections/CtaSection"

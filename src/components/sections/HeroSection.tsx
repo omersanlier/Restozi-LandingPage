@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router"
 import { PhoneCall, Star } from "lucide-react"
 
 import { OrderTicket } from "@/components/receipt/OrderTicket"
