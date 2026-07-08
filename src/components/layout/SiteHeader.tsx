@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils"
 function BrandMark({ className }: { className?: string }) {
   return (
     <Link to="/" className={cn("flex items-center", className)}>
-      <img src="/logo.svg" alt="Restozi" className="h-9 w-auto" />
+      <img src="/logo.svg" alt="Restozi" className="h-14 w-auto" />
     </Link>
   )
 }
